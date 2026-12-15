@@ -1,0 +1,27 @@
+<% tickable = FriendlyChecklists::Policy.can_toggle?(user, item) %>
+<% overdue = !item.is_done && item.due_date && item.due_date < user.today %>
+<% classes = ['fcl-row', ('fcl-row--section' if item.is_section), ('fcl-row--done' if item.is_done), ('fcl-row--overdue' if overdue)].compact %>
+<li class="<%= classes.join(' ') %>" data-id="<%= item.id %>"
+    data-update-url="<%= issue_friendly_checklist_item_path(issue, item) %>"
+    data-toggle-url="<%= toggle_issue_friendly_checklist_item_path(issue, item) %>">
+  <% if can_edit %><span class="fcl-handle" aria-hidden="true"><%= FriendlyChecklists::Icons.svg(:handle) %></span><% end %>
+  <% unless item.is_section %>
+    <input type="checkbox" class="fcl-check" <%= 'checked' if item.is_done %> <%= 'disabled' unless tickable %>
+           aria-label="<%= item.subject %>"
+           <% if item.is_done && item.done_by %>title="<%= l(:fcl_done_by, name: item.done_by.name, time: format_time(item.done_at)) %>"<% end %>>
+  <% end %>
+  <span class="fcl-subject<%= ' fcl-subject--editable' if can_edit %>"><%= item.subject %></span>
+  <% unless item.is_section %>
+    <% if item.assigned_to %><span class="fcl-who" title="<%= item.assigned_to.name %>"><%= item.assigned_to.name %></span><% end %>
+    <% if item.due_date %><span class="fcl-date"><%= format_date(item.due_date) %></span><% end %>
+  <% end %>
+  <% if can_edit %>
+    <span class="fcl-actions">
+      <% unless item.is_section %>
+        <button type="button" class="fcl-assign" aria-label="<%= l(:field_assigned_to) %>" data-current="<%= item.assigned_to_id %>"><%= FriendlyChecklists::Icons.svg(:assign) %></button>
+        <button type="button" class="fcl-due" aria-label="<%= l(:field_due_date) %>" data-current="<%= item.due_date&.iso8601 %>"><%= FriendlyChecklists::Icons.svg(:due) %></button>
+      <% end %>
+      <button type="button" class="fcl-delete" aria-label="<%= l(:button_delete) %>"><%= FriendlyChecklists::Icons.svg(:delete) %></button>
+    </span>
+  <% end %>
+</li>

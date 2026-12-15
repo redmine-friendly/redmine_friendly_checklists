@@ -1,0 +1,7 @@
+<p><%= l(@items.size == 1 ? :fcl_mail_assigned_single : :fcl_mail_assigned_many, author: @author.name) %></p>
+<ul>
+<% @items.each do |item| %>
+  <li><%= item['subject'] %><% if item['due_date'].present? %> (<%= l(:field_due_date) %>: <%= format_date(item['due_date'].to_date) %>)<% end %></li>
+<% end %>
+</ul>
+<p><%= link_to "#{@issue.tracker} ##{@issue.id}: #{@issue.subject}", @issue_url %></p>

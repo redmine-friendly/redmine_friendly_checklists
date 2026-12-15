@@ -1,0 +1,12 @@
+<div class="fcl fcl-editor" data-fcl-editor="1" data-delete-label="<%= l(:button_delete) %>">
+  <p>
+    <label><%= l(:label_friendly_checklist) %></label>
+    <%= text_area_tag 'friendly_checklist[text]', text, rows: 1, class: 'fcl-editor-source', style: 'display:none' %>
+  </p>
+  <ul class="fcl-list"></ul>
+  <div class="fcl-add-row">
+    <textarea class="fcl-editor-add fcl-add" rows="1" placeholder="<%= l(:fcl_add_placeholder) %>" aria-label="<%= l(:fcl_add_placeholder) %>"></textarea>
+    <button type="button" class="fcl-add-section" aria-pressed="false" data-placeholder="<%= l(:fcl_section_placeholder) %>"><%= l(:fcl_add_section) %></button>
+  </div>
+  <%= javascript_tag('if (window.FriendlyChecklists) { window.FriendlyChecklists.initEditor(document.querySelector("[data-fcl-editor]")); }') %>
+</div>

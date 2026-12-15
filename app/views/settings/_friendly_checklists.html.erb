@@ -1,0 +1,26 @@
+<div class="box tabular settings">
+  <p>
+    <label for="settings_enabled">Enabled</label>
+    <%= hidden_field_tag 'settings[enabled]', '0', id: nil %>
+    <%= check_box_tag 'settings[enabled]', '1', %w[1 true].include?(settings['enabled'].to_s), id: 'settings_enabled' %>
+    <em class="info">Master switch. When off, the checklist block, list column, filters and checklist history lines are hidden and all checklist endpoints return 404. Old legacy history lines stay visible only while the redmine_checklists plugin is installed; otherwise they are hidden too. Data is kept.</em>
+  </p>
+  <p>
+    <label for="settings_auto_done_ratio"><%= l(:fcl_setting_auto_done_ratio) %></label>
+    <%= hidden_field_tag 'settings[auto_done_ratio]', '0', id: nil %>
+    <%= check_box_tag 'settings[auto_done_ratio]', '1', %w[1 true].include?(settings['auto_done_ratio'].to_s), id: 'settings_auto_done_ratio' %>
+    <em class="info"><%= l(:fcl_setting_auto_done_ratio_info) %></em>
+  </p>
+  <p>
+    <label for="settings_block_closing"><%= l(:fcl_setting_block_closing) %></label>
+    <%= hidden_field_tag 'settings[block_closing]', '0', id: nil %>
+    <%= check_box_tag 'settings[block_closing]', '1', %w[1 true].include?(settings['block_closing'].to_s), id: 'settings_block_closing' %>
+    <em class="info"><%= l(:fcl_setting_block_closing_info) %></em>
+  </p>
+  <p>
+    <label for="settings_notify_assignee"><%= l(:fcl_setting_notify_assignee) %></label>
+    <%= hidden_field_tag 'settings[notify_assignee]', '0', id: nil %>
+    <%= check_box_tag 'settings[notify_assignee]', '1', settings['notify_assignee'].nil? || %w[1 true].include?(settings['notify_assignee'].to_s), id: 'settings_notify_assignee' %>
+    <em class="info"><%= l(:fcl_setting_notify_assignee_info) %></em>
+  </p>
+</div>

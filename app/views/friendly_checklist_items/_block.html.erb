@@ -1,0 +1,33 @@
+<% user = User.current %>
+<% user.groups.load %>
+<% items = issue.friendly_checklist_items.includes(:assigned_to, :done_by).to_a %>
+<% items.each { |i| i.association(:issue).target = issue } %>
+<% can_edit = FriendlyChecklists::Policy.can_edit?(user, issue) %>
+<% countable = items.reject(&:is_section) %>
+<% done = countable.count(&:is_done) %>
+<div class="fcl" id="friendly-checklist" data-fcl-block="1"
+     data-create-url="<%= issue_friendly_checklist_items_path(issue) %>"
+     data-reorder-url="<%= reorder_issue_friendly_checklist_items_path(issue) %>"
+     data-me="<%= user.id %>" data-can-edit="<%= can_edit ? 1 : 0 %>">
+  <div class="fcl-head">
+    <strong class="fcl-title"><%= l(:label_friendly_checklist) %></strong>
+    <% if countable.any? %>
+      <span class="fcl-count"><%= done %>/<%= countable.size %></span>
+      <span class="fcl-bar"><span class="fcl-bar-fill" style="width: <%= (done * 100 / countable.size) %>%"></span></span>
+      <button type="button" class="fcl-hide-done"><%= l(:fcl_hide_done) %></button>
+    <% end %>
+  </div>
+  <div class="fcl-flash" role="status" aria-live="polite"></div>
+  <ul class="fcl-list">
+    <% items.each do |item| %>
+      <%= render partial: 'friendly_checklist_items/item', locals: { issue: issue, item: item, can_edit: can_edit, user: user } %>
+    <% end %>
+  </ul>
+  <% if can_edit %>
+    <div class="fcl-add-row">
+      <textarea class="fcl-add" rows="1" placeholder="<%= l(:fcl_add_placeholder) %>" aria-label="<%= l(:fcl_add_placeholder) %>"></textarea>
+      <button type="button" class="fcl-add-section" aria-pressed="false" data-placeholder="<%= l(:fcl_section_placeholder) %>"><%= l(:fcl_add_section) %></button>
+    </div>
+    <script type="application/json" class="fcl-assignables"><%= raw(json_escape(issue.assignable_users.map { |p| { id: p.id, name: p.name } }.to_json)) %></script>
+  <% end %>
+</div>

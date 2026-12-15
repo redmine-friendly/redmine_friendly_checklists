@@ -1,0 +1,6 @@
+redmine_friendly_checklists
+Copyright (C) 2026 Michael Kalus
+
+Independent implementation. Contains no code from third-party checklist plugins.
+Built only on Redmine core APIs (GPLv2).
+Licensed under the GNU General Public License v2 (see LICENSE).
