@@ -1,6 +1,17 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/redmine-friendly/brand/main/assets/logos/logo-dark.svg">
+  <img alt="Redmine Friendly" src="https://raw.githubusercontent.com/redmine-friendly/brand/main/assets/logos/logo-light.svg" width="260">
+</picture>
+
 # Redmine Friendly Checklists
 
-Simple issue checklists for Redmine 6: one-click ticking, per-item history, optional assignee and due date per item. It works on its own; no other plugin is required.
+Simple issue checklists for Redmine 6: one-click ticking, per-item history, optional assignee and due date per item.
+
+[![Release](https://img.shields.io/github/v/release/redmine-friendly/redmine_friendly_checklists?color=C93630)](https://github.com/redmine-friendly/redmine_friendly_checklists/releases/latest)
+![Redmine 6.0 or newer](https://img.shields.io/badge/Redmine-6.0%2B-142B49)
+[![License: GPL-2.0](https://img.shields.io/github/license/redmine-friendly/redmine_friendly_checklists?color=52647A)](LICENSE)
+
+It works on its own; no other plugin is required.
 
 ## Features
 
@@ -64,7 +75,7 @@ Optionally review the settings in Administration > Plugins > Redmine Friendly Ch
 
 The assignee of an item can always tick it, as long as they can view the checklist.
 
-## Settings
+## Configuration
 
 Administration > Plugins > Redmine Friendly Checklists > Configure:
 
@@ -75,11 +86,11 @@ Administration > Plugins > Redmine Friendly Checklists > Configure:
 
 The two rules were off by default up to 0.4.0. An installation with saved plugin settings keeps them; a rule key missing there means off.
 
-## Upgrading
+## Upgrade
 
 Replace the plugin directory with the new version, run the migration command from the installation steps again, precompile assets if you do so, and restart Redmine. Read `CHANGELOG.md` first: a new version may turn on a setting by default.
 
-## Uninstalling
+## Uninstallation
 
 1. Remove the plugin's table (this deletes all checklist items):
 
@@ -114,6 +125,14 @@ curl -X PUT -H "X-Redmine-API-Key: $KEY" -H 'Content-Type: application/json' \
      -d '{"checklist":{"is_done":true}}' https://redmine.example/checklists/456.json
 ```
 
+## Related projects
+
+- [Redmine Friendly Support](https://github.com/redmine-friendly/redmine_friendly_support): with the theme, shows the checklist in the issue drawer and in the quick issue popup; its live search also matches checklist items.
+- [Redmine Friendly My Work](https://github.com/redmine-friendly/redmine_friendly_my_work): personal tasks can have a checklist, which is copied to the issue when the task is converted.
+- [Redmine Friendly Theme](https://github.com/redmine-friendly/redmine_friendly_theme): the theme of the same family.
+
+None of them is required: the plugin works on its own and with any theme.
+
 ## Development
 
 Run the test suite from `REDMINE_ROOT` against a test database:
@@ -124,6 +143,14 @@ bundle exec rake redmine:plugins:test NAME=redmine_friendly_checklists RAILS_ENV
 
 `test/browser/` holds an optional Playwright smoke test for a running instance; see its README.
 
+## Contributing
+
+Bug reports and ideas are welcome in [issues](https://github.com/redmine-friendly/redmine_friendly_checklists/issues). Please read the [contributing guide](https://github.com/redmine-friendly/.github/blob/main/CONTRIBUTING.md) first.
+
 ## License
 
 GNU General Public License v2, see `LICENSE`. Copyright notice in `NOTICE`.
+
+---
+
+Part of the [Redmine Friendly](https://github.com/redmine-friendly) ecosystem.
