@@ -13,6 +13,10 @@ Simple issue checklists for Redmine 6: one-click ticking, per-item history, opti
 
 It works on its own; no other plugin is required.
 
+![Issue checklist with two sections, two ticked items, and assignees and due dates on two open items](https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_checklists/main/docs/images/issue-checklist.png)
+
+The picture uses demo data and the [Redmine Friendly Theme](https://github.com/redmine-friendly/redmine_friendly_theme).
+
 ## Features
 
 - Checklist block under the issue description: add items with Enter, paste a list to add many at once; the "+ Heading" button (or a line `# Heading`, hash followed by a space) creates a section.
