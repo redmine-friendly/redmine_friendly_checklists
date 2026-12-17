@@ -4,7 +4,7 @@ Redmine::Plugin.register :redmine_friendly_checklists do
   name 'Redmine Friendly Checklists'
   author 'Michael Kalus'
   description 'One-click issue checklists with per-item history, assignee and due date.'
-  version '0.6.0'
+  version '0.6.1'
   url 'https://github.com/redmine-friendly/redmine_friendly_checklists'
   author_url 'https://michaelkalus.cz'
   requires_redmine version_or_higher: '6.0'

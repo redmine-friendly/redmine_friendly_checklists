@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-17
+
+- Tested with Redmine 7.0; the test suite runs there too (Minitest 6).
+- Fallback colours without the theme follow the new Redmine Friendly palette (navy).
+
 ## [0.6.0] - 2026-10-27
 
 - Mail to the item assignee: when a checklist item gets a new assignee, the user (or each member of the assigned group) gets an email with the item text, due date and a link to the issue; several items assigned at once arrive in one email. New setting "Mail the item assignee", **on by default - after upgrading, assignees start receiving these emails**. Respects the Redmine email notification events ("Issue updated" or "Assignee updated") and the user's "no events" preference; never sent to whoever made the change or to users who cannot see the checklist.

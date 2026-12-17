@@ -5,10 +5,10 @@
 
 # Redmine Friendly Checklists
 
-Simple issue checklists for Redmine 6: one-click ticking, per-item history, optional assignee and due date per item.
+Simple issue checklists for Redmine 6 and 7: one-click ticking, per-item history, optional assignee and due date per item.
 
 [![Release](https://img.shields.io/github/v/release/redmine-friendly/redmine_friendly_checklists?color=C93630)](https://github.com/redmine-friendly/redmine_friendly_checklists/releases/latest)
-![Redmine 6.0 or newer](https://img.shields.io/badge/Redmine-6.0%2B-142B49)
+![Redmine 6.0, 6.1 and 7.0](https://img.shields.io/badge/Redmine-6.0%20%7C%206.1%20%7C%207.0-142B49)
 [![License: GPL-2.0](https://img.shields.io/github/license/redmine-friendly/redmine_friendly_checklists?color=52647A)](LICENSE)
 
 **[Documentation](https://redmine-friendly.github.io/checklists/)**: installation, usage and settings with screenshots.
@@ -35,7 +35,7 @@ The picture uses demo data and the [Redmine Friendly Theme](https://github.com/r
 
 ## Requirements
 
-- Redmine 6.0 or newer (Ruby 3.3, Rails 7.2)
+- Redmine 6.0, 6.1 or 7.0; tested on 6.1.5 and 7.0.4
 - PostgreSQL (tested); other databases supported by Redmine are not tested yet
 
 No additional gems are needed.

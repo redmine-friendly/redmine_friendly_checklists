@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require File.expand_path('../../test_helper', __FILE__)
-require 'minitest/mock'
 
 class HistoryViewTest < Redmine::IntegrationTest
   fixtures :projects, :users, :email_addresses, :roles, :members, :member_roles,
@@ -88,7 +87,7 @@ class HistoryViewTest < Redmine::IntegrationTest
 
   def with_legacy_installed(value)
     original = Redmine::Plugin.method(:installed?)
-    Redmine::Plugin.stub(:installed?, ->(id) { id.to_s == 'redmine_checklists' ? value : original.call(id) }) do
+    stub_singleton(Redmine::Plugin, :installed?, ->(id) { id.to_s == 'redmine_checklists' ? value : original.call(id) }) do
       yield
     end
   end
