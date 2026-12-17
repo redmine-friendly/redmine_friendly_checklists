@@ -11,6 +11,8 @@ Simple issue checklists for Redmine 6: one-click ticking, per-item history, opti
 ![Redmine 6.0 or newer](https://img.shields.io/badge/Redmine-6.0%2B-142B49)
 [![License: GPL-2.0](https://img.shields.io/github/license/redmine-friendly/redmine_friendly_checklists?color=52647A)](LICENSE)
 
+**[Documentation](https://redmine-friendly.github.io/checklists/)**: installation, usage and settings with screenshots.
+
 It works on its own; no other plugin is required.
 
 ![Issue checklist with two sections, two ticked items, and assignees and due dates on two open items](https://raw.githubusercontent.com/redmine-friendly/redmine_friendly_checklists/main/docs/images/issue-checklist.png)
